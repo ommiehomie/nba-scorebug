@@ -1,0 +1,333 @@
+/* public/css/scorebug.css
+   ------------------------------------------------------------------
+   Main styling for the NBA-style scorebug overlay.
+
+   EVERYTHING is driven by CSS variables so you can theme it easily.
+   Override these variables via the Control Panel or in your own CSS.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Scale & typography */
+  --scorebug-scale: 1;
+  --scorebug-font-family: 'Roboto Condensed', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --scorebug-base-font-size: 16px;
+
+  /* Background & border */
+  --scorebug-bg-gradient: linear-gradient(90deg, #111111, #222222);
+  --scorebug-border-radius: 0.75rem;
+  --scorebug-border-color: rgba(255, 255, 255, 0.12);
+  --scorebug-border-width: 1px;
+  --scorebug-padding-y: 0.4rem;
+  --scorebug-padding-x: 0.8rem;
+  --scorebug-gap: 0.6rem;
+
+  /* Text colors */
+  --scorebug-text-color-primary: #ffffff;
+  --scorebug-text-color-secondary: #dadada;
+
+  /* Accent colors */
+  --scorebug-accent-possession: #ffeb3b;
+  --scorebug-accent-bonus: #ff1744;
+  --scorebug-accent-clock: #00e5ff;
+
+  /* Team panel gradients */
+  --scorebug-team-away-bg-gradient: linear-gradient(90deg, #007a33, #00a94f);
+  --scorebug-team-home-bg-gradient: linear-gradient(90deg, #4a148c, #7b1fa2);
+
+  /* Center panel */
+  --scorebug-clock-bg: #000000;
+
+  /* Logo styling */
+  --scorebug-logo-width: 2.5rem;
+  --scorebug-logo-height: 2.5rem;
+  --scorebug-logo-border-radius: 0.4rem;
+  --scorebug-logo-padding: 0.15rem;
+  --scorebug-logo-margin-right: 0.5rem;
+
+  /* Font sizes (relative to base) */
+  --scorebug-score-font-size: 2.2rem;
+  --scorebug-team-name-font-size: 0.9rem;
+  --scorebug-abbr-font-size: 0.75rem;
+  --scorebug-clock-font-size: 1.4rem;
+  --scorebug-shotclock-font-size: 1.1rem;
+  --scorebug-small-label-font-size: 0.7rem;
+}
+
+/* ------------------------------------------------------------------
+   Overlay positioning
+   ------------------------------------------------------------------ */
+
+.overlay-root {
+  position: fixed;
+  z-index: 9999;
+  font-size: var(--scorebug-base-font-size);
+  font-family: var(--scorebug-font-family);
+  pointer-events: none;
+  transform: scale(var(--scorebug-scale));
+  transform-origin: center bottom;
+}
+
+/* Vertical position */
+.overlay--top {
+  top: 3%;
+}
+.overlay--bottom {
+  bottom: 3%;
+}
+
+/* Horizontal alignment */
+.overlay--align-left {
+  left: 3%;
+}
+.overlay--align-center {
+  left: 50%;
+  transform: translateX(-50%) scale(var(--scorebug-scale));
+}
+.overlay--align-right {
+  right: 3%;
+}
+
+/* ------------------------------------------------------------------
+   Scorebug Wrapper
+   ------------------------------------------------------------------ */
+
+.scorebug {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--scorebug-gap);
+  background-image: var(--scorebug-bg-gradient);
+  border-radius: var(--scorebug-border-radius);
+  border: var(--scorebug-border-width) solid var(--scorebug-border-color);
+  padding: var(--scorebug-padding-y) var(--scorebug-padding-x);
+  color: var(--scorebug-text-color-primary);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Panels: away, center, home */
+.scorebug__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Team panel */
+.scorebug__team {
+  min-width: 230px;
+  max-width: 320px;
+}
+
+/* Background gradients for teams */
+.scorebug__team--away {
+  background-image: var(--scorebug-team-away-bg-gradient);
+  border-radius: calc(var(--scorebug-border-radius) * 0.9);
+  padding: 0.35rem 0.6rem;
+}
+.scorebug__team--home {
+  background-image: var(--scorebug-team-home-bg-gradient);
+  border-radius: calc(var(--scorebug-border-radius) * 0.9);
+  padding: 0.35rem 0.6rem;
+}
+
+/* Team main row */
+.scorebug__team-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left side: logo + text */
+.scorebug__team-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.scorebug__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scorebug-logo-width);
+  height: var(--scorebug-logo-height);
+  padding: var(--scorebug-logo-padding);
+  margin-right: var(--scorebug-logo-margin-right);
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: var(--scorebug-logo-border-radius);
+}
+
+.scorebug__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--scorebug-logo-border-radius) * 0.8);
+}
+
+.scorebug__team-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Team name */
+.scorebug__team-name {
+  font-size: var(--scorebug-team-name-font-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Abbreviation + bonus row */
+.scorebug__team-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-top: 0.05rem;
+  color: var(--scorebug-text-color-secondary);
+}
+
+.scorebug__team-abbr {
+  font-size: var(--scorebug-abbr-font-size);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.scorebug__team-bonus {
+  font-size: var(--scorebug-small-label-font-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--scorebug-accent-bonus);
+}
+
+/* Right side: possession + score */
+.scorebug__team-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.4rem;
+}
+
+/* Score */
+.scorebug__score {
+  font-size: var(--scorebug-score-font-size);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* Possession indicator */
+.scorebug__possession-indicator {
+  width: 0;
+  height: 0;
+  border-top: 0.4rem solid transparent;
+  border-bottom: 0.4rem solid transparent;
+  border-left: 0.6rem solid var(--scorebug-accent-possession);
+  opacity: 0;
+  transform: translateX(0.05rem);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.7));
+}
+.scorebug__possession-indicator.is-active {
+  opacity: 1;
+}
+
+/* Team footer: fouls, timeouts */
+.scorebug__team-footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  font-size: var(--scorebug-small-label-font-size);
+  color: var(--scorebug-text-color-secondary);
+}
+
+.scorebug__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+/* Center panel: game clock + shot clock + date */
+.scorebug__center {
+  background-color: var(--scorebug-clock-bg);
+  border-radius: calc(var(--scorebug-border-radius) * 0.9);
+  padding: 0.3rem 0.7rem;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scorebug__clock-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Main game clock */
+.scorebug__clock-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.scorebug__clock {
+  font-size: var(--scorebug-clock-font-size);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--scorebug-accent-clock);
+}
+
+.scorebug__period {
+  font-size: var(--scorebug-small-label-font-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--scorebug-text-color-secondary);
+}
+
+/* Shot clock */
+.scorebug__shotclock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.scorebug__shotclock-label {
+  font-size: var(--scorebug-small-label-font-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--scorebug-text-color-secondary);
+}
+
+.scorebug__shotclock-value {
+  font-size: var(--scorebug-shotclock-font-size);
+  font-weight: 800;
+}
+
+/* Date / extra text line */
+.scorebug__date {
+  margin-top: 0.15rem;
+  font-size: var(--scorebug-small-label-font-size);
+  color: var(--scorebug-text-color-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Utility class to hide optional sections */
+.is-hidden {
+  display: none !important;
+}
+
+/* Basic responsive scaling */
+@media (max-width: 900px) {
+  .scorebug__team {
+    min-width: 190px;
+  }
+  .scorebug__center {
+    min-width: 140px;
+  }
+}

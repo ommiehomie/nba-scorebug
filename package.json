@@ -1,0 +1,15 @@
+{
+  "name": "nba-scorebug-overlay",
+  "version": "1.0.1",
+  "description": "NBA-style scorebug overlay with control panel and live panel using Node.js, Express, and Socket.IO.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.0",
+    "socket.io": "^4.7.5"
+  }
+}

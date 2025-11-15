@@ -1,0 +1,572 @@
+<!-- public/control.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NBA Scorebug - Control Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/scorebug.css" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101010;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .cp-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+    }
+    h1 {
+      margin-top: 0.5rem;
+      font-size: 1.7rem;
+    }
+    h2 {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.3rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .cp-card {
+      background: #181818;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 1rem 1rem;
+    }
+    .cp-card h3 {
+      margin-top: 0.2rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .field label {
+      opacity: 0.9;
+      margin-bottom: 0.15rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 0.25rem 0.4rem;
+      border-radius: 0.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #101010;
+      color: #f5f5f5;
+      font-size: 0.9rem;
+    }
+    .field input[type="color"] {
+      padding: 0;
+      height: 2rem;
+    }
+    .field-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .field-row label {
+      margin-right: 0.25rem;
+    }
+    .tiny {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+      margin-bottom: 0.2rem;
+    }
+    button {
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #252525;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #333333;
+    }
+    .inline-input {
+      width: 4rem;
+    }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .score-row input[type="number"] {
+      width: 4rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .pill-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .status-bar {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+    .preview-note {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+    .preview-note code {
+      background: #222;
+      padding: 0.1rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+    .section-description {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+    .divider {
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+      margin: 0.4rem 0 0.6rem;
+    }
+    .rem-value {
+      font-size: 0.75rem;
+      opacity: 0.75;
+      min-width: 3rem;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="cp-container">
+    <h1>NBA Scorebug Control Panel</h1>
+    <p class="section-description">
+      This page controls <strong>everything</strong> about the scorebug. Open the live overlay at
+      <code>/live</code> (e.g. <code>http://localhost:3000/live</code>) or use your LAN URL in OBS.
+    </p>
+
+    <h2>Teams</h2>
+    <div class="grid-2">
+      <div class="cp-card">
+        <h3>Away Team (Left)</h3>
+        <div class="field">
+          <label for="away-name">Team Name</label>
+          <input id="away-name" type="text" />
+        </div>
+        <div class="field">
+          <label for="away-abbr">Abbreviation</label>
+          <input id="away-abbr" type="text" maxlength="4" />
+        </div>
+        <div class="field">
+          <label for="away-logo">Logo URL</label>
+          <input id="away-logo" type="text" />
+        </div>
+        <div class="field">
+          <label for="away-logo-file">Upload Logo (local file)</label>
+          <input id="away-logo-file" type="file" accept="image/*" />
+          <span class="tiny">This will embed the image as a data URL and work in OBS.</span>
+        </div>
+        <div class="field-row">
+          <label for="away-primary-color">Primary</label>
+          <input id="away-primary-color" type="color" />
+          <label for="away-secondary-color">Secondary</label>
+          <input id="away-secondary-color" type="color" />
+        </div>
+        <div class="field score-row">
+          <label for="away-score">Score</label>
+          <input id="away-score" type="number" min="0" />
+          <button data-score-btn="away-dec">-1</button>
+          <button data-score-btn="away-inc">+1</button>
+        </div>
+        <div class="field-row">
+          <label for="away-fouls">Fouls</label>
+          <input id="away-fouls" type="number" min="0" class="inline-input" />
+          <label for="away-timeouts">Timeouts</label>
+          <input id="away-timeouts" type="number" min="0" class="inline-input" />
+        </div>
+        <div class="pill-row">
+          <label>
+            <input id="away-bonus" type="checkbox" />
+            Bonus
+          </label>
+          <label>
+            <input type="radio" name="possession" id="away-possession-radio" value="away" />
+            Possession
+          </label>
+        </div>
+      </div>
+
+      <div class="cp-card">
+        <h3>Home Team (Right)</h3>
+        <div class="field">
+          <label for="home-name">Team Name</label>
+          <input id="home-name" type="text" />
+        </div>
+        <div class="field">
+          <label for="home-abbr">Abbreviation</label>
+          <input id="home-abbr" type="text" maxlength="4" />
+        </div>
+        <div class="field">
+          <label for="home-logo">Logo URL</label>
+          <input id="home-logo" type="text" />
+        </div>
+        <div class="field">
+          <label for="home-logo-file">Upload Logo (local file)</label>
+          <input id="home-logo-file" type="file" accept="image/*" />
+          <span class="tiny">This will embed the image as a data URL and work in OBS.</span>
+        </div>
+        <div class="field-row">
+          <label for="home-primary-color">Primary</label>
+          <input id="home-primary-color" type="color" />
+          <label for="home-secondary-color">Secondary</label>
+          <input id="home-secondary-color" type="color" />
+        </div>
+        <div class="field score-row">
+          <label for="home-score">Score</label>
+          <input id="home-score" type="number" min="0" />
+          <button data-score-btn="home-dec">-1</button>
+          <button data-score-btn="home-inc">+1</button>
+        </div>
+        <div class="field-row">
+          <label for="home-fouls">Fouls</label>
+          <input id="home-fouls" type="number" min="0" class="inline-input" />
+          <label for="home-timeouts">Timeouts</label>
+          <input id="home-timeouts" type="number" min="0" class="inline-input" />
+        </div>
+        <div class="pill-row">
+          <label>
+            <input id="home-bonus" type="checkbox" />
+            Bonus
+          </label>
+          <label>
+            <input type="radio" name="possession" id="home-possession-radio" value="home" />
+            Possession
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <h2>Game, Date & Clocks</h2>
+    <div class="grid-2">
+      <div class="cp-card">
+        <h3>Game Info</h3>
+        <div class="field">
+          <label for="period">Period (e.g., Q1, Q2, Q3, Q4, OT)</label>
+          <input id="period" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="game-clock-input">Game Clock (MM:SS)</label>
+          <input id="game-clock-input" type="text" placeholder="12:00" />
+        </div>
+        <div class="field">
+          <label for="clock-mode">Clock Display Mode</label>
+          <select id="clock-mode">
+            <option value="timer">Timer (MM:SS)</option>
+            <option value="custom">Custom Text</option>
+          </select>
+          <span class="tiny">
+            In custom mode, the big clock can show any string (date, matchup text, etc.).
+          </span>
+        </div>
+        <div class="field">
+          <label for="clock-custom-input">Custom Clock Text</label>
+          <input id="clock-custom-input" type="text" placeholder="e.g. Feb 10, 2026 – Game 1" />
+        </div>
+
+        <div class="btn-row">
+          <button id="game-clock-apply">Apply Time</button>
+          <button id="game-clock-start">Start</button>
+          <button id="game-clock-stop">Stop</button>
+          <button id="game-clock-reset">Reset</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label for="game-date-input">Date / Extra Text (small line under clock)</label>
+          <input id="game-date-input" type="text" placeholder="e.g. Jan 01, 2025" />
+        </div>
+        <div class="pill-row">
+          <label>
+            <input id="game-date-toggle" type="checkbox" />
+            Show date/extra line
+          </label>
+        </div>
+      </div>
+
+      <div class="cp-card">
+        <h3>Shot Clock</h3>
+        <div class="field">
+          <label for="shot-clock-input">Shot Clock (seconds)</label>
+          <input id="shot-clock-input" type="number" min="0" />
+        </div>
+        <div class="field">
+          <label for="shot-clock-max-input">Default Shot Clock (max) in seconds</label>
+          <input id="shot-clock-max-input" type="number" min="0" />
+        </div>
+        <div class="btn-row">
+          <button id="shot-clock-apply">Apply</button>
+          <button id="shot-clock-start">Start</button>
+          <button id="shot-clock-stop">Stop</button>
+          <button id="shot-clock-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Visibility (Toggle Anything On/Off)</h2>
+    <div class="cp-card">
+      <div class="pill-row">
+        <label><input id="toggle-logos" type="checkbox" /> Show logos</label>
+        <label><input id="toggle-possession" type="checkbox" /> Show possession arrow</label>
+        <label><input id="toggle-bonus" type="checkbox" /> Show BONUS labels</label>
+        <label><input id="toggle-fouls-to" type="checkbox" /> Show fouls & timeouts</label>
+        <label><input id="toggle-shotclock" type="checkbox" /> Show shot clock</label>
+        <label><input id="toggle-center" type="checkbox" /> Show center panel</label>
+        <label><input id="toggle-date" type="checkbox" /> Show date/extra line</label>
+      </div>
+      <p class="tiny">
+        Turn off anything you don't like for a cleaner or simpler look.
+      </p>
+    </div>
+
+    <h2>Layout, Fonts & Theme (CSS Variables)</h2>
+    <div class="grid-2">
+      <div class="cp-card">
+        <h3>Layout</h3>
+        <div class="field-row">
+          <label for="layout-position">Position</label>
+          <select id="layout-position">
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="layout-align">Alignment</label>
+          <select id="layout-align">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="css-scale">Scale</label>
+          <input id="css-scale" type="range" min="0.5" max="1.5" step="0.05" />
+          <span id="css-scale-value" class="tiny"></span>
+        </div>
+        <div class="field-row">
+          <label for="css-border-radius-slider">Corner radius (rem)</label>
+          <input id="css-border-radius-slider" type="range" min="0.2" max="2" step="0.05" />
+          <span id="css-border-radius-value" class="rem-value"></span>
+        </div>
+        <div class="field-row">
+          <label for="css-border-radius">Corner radius (text)</label>
+          <input id="css-border-radius" type="text" placeholder="0.75rem" />
+        </div>
+        <div class="field-row">
+          <label for="css-padding-x">Horizontal padding</label>
+          <input id="css-padding-x" type="text" placeholder="0.8rem" />
+        </div>
+        <div class="field-row">
+          <label for="css-padding-y">Vertical padding</label>
+          <input id="css-padding-y" type="text" placeholder="0.4rem" />
+        </div>
+      </div>
+
+      <div class="cp-card">
+        <h3>Fonts & Colors</h3>
+        <div class="field">
+          <label for="css-font-family">Font family</label>
+          <select id="css-font-family">
+            <option value="'Roboto Condensed', system-ui, sans-serif">Roboto Condensed</option>
+            <option value="'Segoe UI', system-ui, sans-serif">Segoe UI</option>
+            <option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">System UI</option>
+            <option value="'Oswald', system-ui, sans-serif">Oswald-style</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="css-base-font-size">Base font size</label>
+          <input id="css-base-font-size" type="text" placeholder="16px" />
+        </div>
+        <div class="field-row">
+          <label for="css-text-primary">Primary text</label>
+          <input id="css-text-primary" type="color" />
+          <label for="css-text-secondary">Secondary</label>
+          <input id="css-text-secondary" type="color" />
+        </div>
+        <div class="field-row">
+          <label for="css-accent-possession">Possession</label>
+          <input id="css-accent-possession" type="color" />
+          <label for="css-accent-bonus">Bonus</label>
+          <input id="css-accent-bonus" type="color" />
+        </div>
+        <div class="field-row">
+          <label for="css-accent-clock">Clock</label>
+          <input id="css-accent-clock" type="color" />
+        </div>
+      </div>
+    </div>
+
+    <h2>Gradients & Logo / Font Sizes</h2>
+    <div class="grid-2">
+      <div class="cp-card">
+        <h3>Gradients (with color pickers)</h3>
+        <p class="tiny">
+          Each gradient is built as <code>linear-gradient(angle, color1, color2)</code>.
+          You can still override with a raw CSS string below.
+        </p>
+
+        <strong>Main scorebug background</strong>
+        <div class="field-row">
+          <label for="grad-main-angle">Angle</label>
+          <input id="grad-main-angle" type="range" min="0" max="360" step="5" />
+          <span id="grad-main-angle-value" class="tiny"></span>
+        </div>
+        <div class="field-row">
+          <label>Colors</label>
+          <input id="grad-main-color1" type="color" />
+          <input id="grad-main-color2" type="color" />
+        </div>
+        <div class="field">
+          <label for="css-bg-gradient">Raw gradient CSS (optional)</label>
+          <input id="css-bg-gradient" type="text" />
+        </div>
+
+        <div class="divider"></div>
+
+        <strong>Away team gradient</strong>
+        <div class="field-row">
+          <label for="grad-away-angle">Angle</label>
+          <input id="grad-away-angle" type="range" min="0" max="360" step="5" />
+          <span id="grad-away-angle-value" class="tiny"></span>
+        </div>
+        <div class="field-row">
+          <label>Colors</label>
+          <input id="grad-away-color1" type="color" />
+          <input id="grad-away-color2" type="color" />
+        </div>
+        <div class="field">
+          <label for="css-away-gradient">Raw gradient CSS (optional)</label>
+          <input id="css-away-gradient" type="text" />
+        </div>
+
+        <div class="divider"></div>
+
+        <strong>Home team gradient</strong>
+        <div class="field-row">
+          <label for="grad-home-angle">Angle</label>
+          <input id="grad-home-angle" type="range" min="0" max="360" step="5" />
+          <span id="grad-home-angle-value" class="tiny"></span>
+        </div>
+        <div class="field-row">
+          <label>Colors</label>
+          <input id="grad-home-color1" type="color" />
+          <input id="grad-home-color2" type="color" />
+        </div>
+        <div class="field">
+          <label for="css-home-gradient">Raw gradient CSS (optional)</label>
+          <input id="css-home-gradient" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="css-clock-bg">Center/clock background color</label>
+          <input id="css-clock-bg" type="text" placeholder="#000000" />
+        </div>
+      </div>
+
+      <div class="cp-card">
+        <h3>Logos & Font Sizes (rem sliders)</h3>
+
+        <div class="field-row">
+          <label for="css-logo-size-slider">Logo size (width/height, rem)</label>
+          <input id="css-logo-size-slider" type="range" min="1.5" max="4" step="0.1" />
+          <span id="css-logo-size-value" class="rem-value"></span>
+        </div>
+        <div class="field-row">
+          <label for="css-logo-radius">Logo corner radius</label>
+          <input id="css-logo-radius" type="text" placeholder="0.4rem" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-row">
+          <label for="css-score-font-size-slider">Score font size (rem)</label>
+          <input id="css-score-font-size-slider" type="range" min="1.2" max="3.5" step="0.05" />
+          <span id="css-score-font-size-value" class="rem-value"></span>
+        </div>
+        <div class="field-row">
+          <label for="css-team-name-font-size-slider">Team name font size (rem)</label>
+          <input id="css-team-name-font-size-slider" type="range" min="0.6" max="1.4" step="0.05" />
+          <span id="css-team-name-font-size-value" class="rem-value"></span>
+        </div>
+
+        <!-- Backing text inputs to hold current rem strings -->
+        <div class="field">
+          <label for="css-logo-width">Logo width (rem)</label>
+          <input id="css-logo-width" type="text" placeholder="2.5rem" />
+        </div>
+        <div class="field">
+          <label for="css-logo-height">Logo height (rem)</label>
+          <input id="css-logo-height" type="text" placeholder="2.5rem" />
+        </div>
+        <div class="field">
+          <label for="css-score-font-size">Score font size (rem)</label>
+          <input id="css-score-font-size" type="text" placeholder="2.2rem" />
+        </div>
+        <div class="field">
+          <label for="css-team-name-font-size">Team name font size (rem)</label>
+          <input id="css-team-name-font-size" type="text" placeholder="0.9rem" />
+        </div>
+      </div>
+    </div>
+
+    <h2>Export / Import State</h2>
+    <div class="cp-card">
+      <div class="field-row">
+        <button id="btn-export-state">Export state to JSON</button>
+        <span class="tiny">Download all current settings (teams, colors, layout, etc.).</span>
+      </div>
+      <div class="field-row">
+        <label for="input-import-state">Import state JSON</label>
+        <input id="input-import-state" type="file" accept="application/json" />
+      </div>
+      <p class="tiny">
+        Use this to save presets (different matchups/broadcast looks) and load them quickly.
+      </p>
+    </div>
+
+    <div class="status-bar" id="status-bar">
+      Connecting to server...
+    </div>
+    <div class="preview-note">
+      Tip: Open the live overlay at <code>/live</code> in another tab or OBS browser source to see real-time updates.
+    </div>
+  </div>
+
+  <!-- Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Control panel logic -->
+  <script src="/js/control.js"></script>
+</body>
+</html>

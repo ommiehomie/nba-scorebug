@@ -1,0 +1,112 @@
+<!-- public/live.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NBA Scorebug - Live Overlay</title>
+  <!-- This page is meant to be used as a Browser Source in OBS. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/scorebug.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    overlay-root:
+    This wrapper can be positioned top/bottom & aligned left/center/right via classes.
+  -->
+  <div id="overlay-root" class="overlay-root overlay--bottom overlay--align-center">
+    <!-- SCOREBUG START -->
+    <div class="scorebug">
+      <!-- Away team (left) -->
+      <div class="scorebug__panel scorebug__team scorebug__team--away">
+        <div class="scorebug__team-main">
+          <div class="scorebug__team-left">
+            <div class="scorebug__logo-wrap">
+              <img id="away-logo" class="scorebug__logo" src="" alt="Away team logo" />
+            </div>
+            <div class="scorebug__team-text">
+              <div id="away-name" class="scorebug__team-name">AWAY TEAM</div>
+              <div class="scorebug__team-meta-row">
+                <span id="away-abbr" class="scorebug__team-abbr">AWY</span>
+                <span id="away-bonus" class="scorebug__team-bonus is-hidden">BONUS</span>
+              </div>
+            </div>
+          </div>
+          <div class="scorebug__team-right">
+            <div id="away-possession" class="scorebug__possession-indicator"></div>
+            <div id="away-score" class="scorebug__score">0</div>
+          </div>
+        </div>
+        <div class="scorebug__team-footer">
+          <div class="scorebug__meta-item">
+            FLS: <span id="away-fouls">0</span>
+          </div>
+          <div class="scorebug__meta-item">
+            TO: <span id="away-timeouts">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center panel: game clock, period, shot clock, date -->
+      <div class="scorebug__panel scorebug__center">
+        <div class="scorebug__clock-row">
+          <div class="scorebug__clock-main">
+            <span id="game-clock" class="scorebug__clock">12:00</span>
+            <span id="period" class="scorebug__period">Q1</span>
+          </div>
+          <div class="scorebug__shotclock">
+            <span class="scorebug__shotclock-label">SHOT</span>
+            <span id="shot-clock" class="scorebug__shotclock-value">24</span>
+          </div>
+        </div>
+        <div id="game-date" class="scorebug__date is-hidden">
+          Jan 01, 2025
+        </div>
+      </div>
+
+      <!-- Home team (right) -->
+      <div class="scorebug__panel scorebug__team scorebug__team--home">
+        <div class="scorebug__team-main">
+          <div class="scorebug__team-left">
+            <div class="scorebug__logo-wrap">
+              <img id="home-logo" class="scorebug__logo" src="" alt="Home team logo" />
+            </div>
+            <div class="scorebug__team-text">
+              <div id="home-name" class="scorebug__team-name">HOME TEAM</div>
+              <div class="scorebug__team-meta-row">
+                <span id="home-abbr" class="scorebug__team-abbr">HME</span>
+                <span id="home-bonus" class="scorebug__team-bonus is-hidden">BONUS</span>
+              </div>
+            </div>
+          </div>
+          <div class="scorebug__team-right">
+            <div id="home-possession" class="scorebug__possession-indicator"></div>
+            <div id="home-score" class="scorebug__score">0</div>
+          </div>
+        </div>
+        <div class="scorebug__team-footer">
+          <div class="scorebug__meta-item">
+            FLS: <span id="home-fouls">0</span>
+          </div>
+          <div class="scorebug__meta-item">
+            TO: <span id="home-timeouts">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SCOREBUG END -->
+  </div>
+
+  <!-- Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Live overlay logic -->
+  <script src="/js/live.js"></script>
+</body>
+</html>
